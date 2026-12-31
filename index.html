@@ -3,25 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#091b25">
-  <meta name="description" content="Yeni bir yıl, yine sen. Sana küçük bir yılbaşı mektubu.">
-  <title>Yeni bir yıl, yine sen ♡</title>
+  <meta name="theme-color" content="#770f23">
+  <meta name="description" content="Yeni yıl mektubum">
+  <title>Yeni yıl mektubum</title>
   <style>
     :root {
       color-scheme: dark;
-      --night: #091b25;
-      --gold: #dfbf83;
-      --cream: #f5f0e4;
-      --ink: #293c3b;
-      --muted: #b5bdbb;
+      --red: #770f23;
+      --gold: #f0cd90;
+      --cream: #fff7ed;
+      --ink: #55232c;
     }
 
     * { box-sizing: border-box; }
-
-    html {
-      min-height: 100%;
-      background: var(--night);
-    }
+    html { min-height: 100%; background: var(--red); }
 
     body {
       min-width: 280px;
@@ -30,9 +25,9 @@
       color: var(--cream);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background:
-        radial-gradient(ellipse at 50% 15%, rgba(51, 89, 85, 0.42), transparent 58%),
-        radial-gradient(ellipse at 100% 90%, rgba(19, 64, 58, 0.4), transparent 48%),
-        var(--night);
+        radial-gradient(ellipse at 50% 0, rgba(228, 72, 82, 0.48), transparent 65%),
+        radial-gradient(ellipse at 100% 100%, rgba(65, 8, 15, 0.7), transparent 65%),
+        var(--red);
       -webkit-font-smoothing: antialiased;
     }
 
@@ -50,10 +45,10 @@
       position: absolute;
       inset: 0;
       content: "";
-      opacity: 0.22;
+      opacity: 0.2;
       background-image:
-        radial-gradient(circle, #f5f0e4 0 0.7px, transparent 1px),
-        radial-gradient(circle, #dfbf83 0 0.8px, transparent 1.2px);
+        radial-gradient(circle, #fff7ed 0 0.7px, transparent 1px),
+        radial-gradient(circle, #f0cd90 0 0.8px, transparent 1.2px);
       background-position: 12px 34px, 80px 120px;
       background-size: 143px 163px, 227px 241px;
     }
@@ -65,7 +60,7 @@
       width: var(--size, 3px);
       height: var(--size, 3px);
       border-radius: 50%;
-      background: #fff9e9;
+      background: var(--cream);
       opacity: 0;
       animation: snowfall var(--duration, 22s) var(--delay, 0s) linear infinite;
     }
@@ -75,7 +70,6 @@
       top: 0;
       width: 64px;
       height: 166px;
-      color: var(--gold);
     }
 
     .ornament::before {
@@ -85,7 +79,7 @@
       width: 1px;
       height: 100px;
       content: "";
-      background: linear-gradient(transparent, rgba(223, 191, 131, 0.64));
+      background: linear-gradient(transparent, rgba(240, 205, 144, 0.64));
     }
 
     .ornament::after {
@@ -93,13 +87,12 @@
       bottom: 0;
       width: 64px;
       height: 64px;
-      border: 1px solid rgba(223, 191, 131, 0.6);
+      border: 1px solid rgba(240, 205, 144, 0.6);
       border-radius: 50%;
       content: "";
       background:
-        repeating-linear-gradient(90deg, transparent 0 10px, rgba(223, 191, 131, 0.13) 11px 12px),
-        radial-gradient(circle at 30% 25%, rgba(223, 191, 131, 0.25), rgba(223, 191, 131, 0.02) 72%);
-      box-shadow: inset 0 0 22px rgba(223, 191, 131, 0.08);
+        repeating-linear-gradient(90deg, transparent 0 10px, rgba(240, 205, 144, 0.13) 11px 12px),
+        radial-gradient(circle at 30% 25%, rgba(240, 205, 144, 0.25), rgba(240, 205, 144, 0.02) 72%);
     }
 
     .ornament-left { left: max(24px, calc(50% - 460px)); }
@@ -114,139 +107,49 @@
       padding: max(28px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
     }
 
-    .masthead {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 22px;
-      border-bottom: 1px solid rgba(223, 191, 131, 0.19);
-      color: var(--gold);
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-    }
-
-    .masthead-brand { display: inline-flex; align-items: center; gap: 10px; }
-    .masthead-star { font-size: 20px; line-height: 1; }
-    .masthead-year { font-size: 13px; letter-spacing: 0.25em; }
-
-    .hero {
-      padding: 55px 0 36px;
-      text-align: center;
-    }
-
-    .eyebrow {
-      margin: 0 0 20px;
-      color: var(--gold);
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-    }
+    .hero { padding: 34px 0 30px; text-align: center; }
 
     h1 {
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(48px, 7.5vw, 82px);
+      font-size: clamp(34px, 5.5vw, 58px);
       font-weight: 400;
-      line-height: 1.08;
-      letter-spacing: -0.045em;
-    }
-
-    h1 em { color: var(--gold); font-weight: 400; }
-
-    .hero-note {
-      margin: 22px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.7;
-      letter-spacing: 0.015em;
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
     }
 
     .letter-wrap {
       width: min(100%, 640px);
       margin-inline: auto;
       padding: 7px;
-      border: 1px solid rgba(223, 191, 131, 0.34);
+      border: 1px solid rgba(240, 205, 144, 0.42);
       border-radius: 5px;
-      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 28px 90px rgba(37, 0, 6, 0.22);
     }
 
     .letter {
       position: relative;
-      padding: 34px 44px 30px;
+      padding: 30px 44px 36px;
       border-radius: 2px;
       color: var(--ink);
       background:
-        radial-gradient(ellipse at 100% 0, rgba(224, 201, 156, 0.2), transparent 65%),
+        radial-gradient(ellipse at 100% 0, rgba(239, 190, 150, 0.14), transparent 65%),
         var(--cream);
     }
 
-    .letter-heading {
+    .letter-year {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid rgba(70, 82, 69, 0.17);
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 26px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(132, 47, 57, 0.16);
+      color: #967342;
+      font-size: 12px;
+      letter-spacing: 0.18em;
     }
-
-    .letter-heading p {
-      margin: 0;
-      color: #63726a;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-    }
-
-    .letter-heading h2 {
-      margin: 8px 0 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 28px;
-      font-weight: 400;
-      letter-spacing: -0.025em;
-    }
-
-    .year-seal {
-      display: grid;
-      flex: 0 0 60px;
-      width: 60px;
-      height: 60px;
-      padding-block: 8px;
-      place-items: center;
-      border: 1px solid #b9a375;
-      border-radius: 50%;
-      outline: 1px solid rgba(185, 163, 117, 0.38);
-      outline-offset: 3px;
-      color: #75613c;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 17px;
-    }
-
-    .year-seal span:first-child { font-size: 14px; line-height: 1; }
-
-    .message-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 18px;
-      margin: 22px 0 20px;
-      color: #63726a;
-      font-size: 11px;
-      letter-spacing: 0.025em;
-    }
-
-    .status-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #8c7752;
-    }
-
-    .is-typing .status-dot { animation: breathe 1.5s ease-in-out infinite; }
 
     .message-text {
       font-family: Georgia, "Times New Roman", serif;
@@ -258,29 +161,9 @@
     .message-text p { margin: 0 0 19px; }
     .message-text p:last-child { margin-bottom: 0; }
 
-    /* Kelimeler yerlerini korur; yazı açılırken mektubun boyu değişmez. */
-    .message-word { opacity: 0; transition: opacity 240ms ease; }
-    .message-word.is-visible { opacity: 1; }
-
-    .letter-closing {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      margin-top: 30px;
-      padding-top: 22px;
-      border-top: 1px solid rgba(70, 82, 69, 0.17);
-    }
-
-    .signature {
-      margin: 0;
-      color: #63726a;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 15px;
-      font-style: italic;
-    }
-
-    .signature-heart { color: #9a7750; font-size: 25px; }
+    /* Harfler yerlerini korur; yazı açılırken satırlar ve kart zıplamaz. */
+    .message-character { opacity: 0; transition: opacity 70ms linear; }
+    .message-character.is-visible { opacity: 1; }
 
     .message-control {
       display: flex;
@@ -288,7 +171,7 @@
       justify-content: center;
       gap: 12px;
       min-height: 46px;
-      margin: 22px auto 0;
+      margin: 18px auto 0;
       padding: 10px 15px;
       border: 1px solid transparent;
       border-radius: 4px;
@@ -304,34 +187,12 @@
     [hidden] { display: none !important; }
 
     .message-control:hover {
-      border-color: rgba(223, 191, 131, 0.3);
-      background: rgba(223, 191, 131, 0.06);
+      border-color: rgba(240, 205, 144, 0.3);
+      background: rgba(240, 205, 144, 0.06);
     }
 
-    .message-control:focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 4px;
-    }
-
+    .message-control:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
     .message-control-icon { width: 16px; height: 16px; }
-
-    .page-footer {
-      margin: 38px 0 0;
-      color: var(--muted);
-      text-align: center;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 13px;
-      font-style: italic;
-      line-height: 1.8;
-    }
-
-    .footer-star {
-      display: block;
-      margin-top: 12px;
-      color: var(--gold);
-      font-size: 18px;
-      font-style: normal;
-    }
 
     .sr-only {
       position: absolute;
@@ -347,34 +208,21 @@
 
     @keyframes snowfall {
       0% { opacity: 0; transform: translate3d(0, -12px, 0); }
-      10% { opacity: 0.5; }
-      90% { opacity: 0.5; }
+      10%, 90% { opacity: 0.5; }
       100% { opacity: 0; transform: translate3d(35px, 105svh, 0); }
-    }
-
-    @keyframes breathe {
-      0%, 100% { opacity: 0.35; }
-      50% { opacity: 1; }
     }
 
     @media (max-width: 600px) {
       .page { padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); }
-      .masthead { font-size: 9px; letter-spacing: 0.14em; }
-      .hero { padding-top: 48px; padding-bottom: 30px; }
-      .eyebrow { font-size: 9px; letter-spacing: 0.18em; }
-      .hero-note { margin-top: 18px; font-size: 12px; }
-      .letter { padding: 28px 23px 25px; }
-      .letter-heading { gap: 14px; padding-bottom: 22px; }
-      .letter-heading h2 { font-size: 25px; }
-      .year-seal { flex-basis: 49px; width: 49px; height: 49px; font-size: 14px; }
-      .message-status { margin-block: 20px 17px; }
+      .hero { padding-top: 20px; padding-bottom: 25px; }
+      .letter { padding: 24px 23px 28px; }
+      .letter-year { margin-bottom: 20px; padding-bottom: 18px; }
       .ornament { width: 38px; height: 142px; opacity: 0.58; }
       .ornament::before { height: 103px; }
       .ornament::after { width: 38px; height: 38px; }
       .ornament-left { left: -16px; }
       .ornament-right { right: -16px; height: 197px; }
       .ornament-right::before { height: 158px; }
-      .page-footer { margin-top: 30px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -403,34 +251,17 @@
   </div>
 
   <main class="page">
-    <header class="masthead">
-      <span class="masthead-brand"><span class="masthead-star" aria-hidden="true">✦</span> Bir yıl daha, birlikte</span>
-      <span class="masthead-year">2027</span>
+    <header class="hero">
+      <h1 id="pageTitle">Yeni yıl mektubum</h1>
     </header>
 
-    <div class="hero">
-      <p class="eyebrow">Yılın en güzel dileği, sensin</p>
-      <h1>Yeni bir yıl.<br><em>Yine sen.</em></h1>
-      <p class="hero-note">Takvim değişiyor. Kalbimdeki yerin hiç değişmiyor.</p>
-    </div>
-
-    <section class="letter-wrap" aria-labelledby="messageTitle">
+    <section class="letter-wrap" aria-labelledby="pageTitle">
       <div class="letter">
-        <div class="letter-heading">
-          <div>
-            <p>Yılbaşı mektubu · Sadece sana</p>
-            <h2 id="messageTitle">Sevgilim,</h2>
-          </div>
-          <div class="year-seal" aria-hidden="true"><span>✧</span><span>2027</span></div>
-        </div>
-
-        <p class="message-status" id="messageStatus" aria-hidden="true">
-          <span class="status-dot"></span><span id="messageStatusLabel">Sana küçük bir notum var…</span>
-        </p>
+        <div class="letter-year" aria-hidden="true"><span>✦</span><span>2027</span><span>✦</span></div>
 
         <!-- YILBAŞI MESAJIN: Aşağıdaki paragrafları kendi mesajınla değiştir.
              Her yeni paragraf için <p>Mesajın buraya</p> ekleyebilirsin.
-             Kelime kelime yazılma efekti yeni mesajında da otomatik çalışır. -->
+             Harf harf yazılma efekti yeni mesajında da otomatik çalışır. -->
         <div class="message-text" id="newYearMessage">
           <p>Sevgilim,
 Yeni bir yıla girerken hayatıma kattığın sevgi ve güzellikler için sana teşekkür etmek istiyorum. 
@@ -441,11 +272,6 @@ Yeni bir yıla girerken hayatıma kattığın sevgi ve güzellikler için sana t
           <p>İyi ki varsın, iyi ki hayatımdasın. Mutlu yıllar sevgilim. Seni çok seviyorum. 🤍</p>
         </div>
         <!-- YILBAŞI MESAJININ SONU -->
-
-        <div class="letter-closing">
-          <p class="signature">Kalbimin en güzel yerinden, sana.</p>
-          <span class="signature-heart" aria-hidden="true">♡</span>
-        </div>
       </div>
     </section>
 
@@ -453,18 +279,14 @@ Yeni bir yıla girerken hayatıma kattığın sevgi ve güzellikler için sana t
       <span id="messageControlLabel">Mesajın tamamını göster</span>
       <svg class="message-control-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5h8v8M13 5l-8 8"/></svg>
     </button>
-
-    <p class="page-footer">Birlikte, nice güzel yıllara.<span class="footer-star" aria-hidden="true">✦</span></p>
   </main>
 
   <script>
-    // HIZ AYARI: Bu sayıyı artırırsan yazı yavaşlar, azaltırsan hızlanır.
-    const wordDelay = 240; // Milisaniye.
+    // HIZ AYARI: Harfler arası süre. Daha küçük sayı = daha hızlı yazı.
+    const characterDelay = 12; // Milisaniye; kelime ve cümle aralarında ek bekleme yok.
 
     function prepareNewYearMessage() {
       const message = document.getElementById("newYearMessage");
-      const status = document.getElementById("messageStatus");
-      const statusLabel = document.getElementById("messageStatusLabel");
       const control = document.getElementById("messageControl");
       const controlLabel = document.getElementById("messageControlLabel");
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -476,69 +298,73 @@ Yeni bir yıla girerken hayatıma kattığın sevgi ve güzellikler için sana t
       message.after(accessibleMessage);
       message.setAttribute("aria-hidden", "true");
 
+      const segmenter = typeof Intl.Segmenter === "function"
+        ? new Intl.Segmenter("tr", { granularity: "grapheme" })
+        : null;
       const walker = document.createTreeWalker(message, NodeFilter.SHOW_TEXT);
       const textNodes = [];
       while (walker.nextNode()) textNodes.push(walker.currentNode);
 
-      const words = [];
+      const characters = [];
       textNodes.forEach((node) => {
         const fragment = document.createDocumentFragment();
-        (node.textContent.match(/\s+|\S+/g) || []).forEach((part) => {
-          if (/^\s+$/.test(part)) {
+        const parts = segmenter
+          ? Array.from(segmenter.segment(node.textContent), (part) => part.segment)
+          : Array.from(node.textContent);
+
+        parts.forEach((part) => {
+          if (/^\s+$/u.test(part)) {
             fragment.appendChild(document.createTextNode(part));
           } else {
-            const word = document.createElement("span");
-            word.className = "message-word";
-            word.textContent = part;
-            fragment.appendChild(word);
-            words.push(word);
+            const character = document.createElement("span");
+            character.className = "message-character";
+            character.textContent = part;
+            fragment.appendChild(character);
+            characters.push(character);
           }
         });
         node.replaceWith(fragment);
       });
 
-      let timer;
+      let animationFrame;
       let typing = false;
 
       function finishMessage() {
-        window.clearTimeout(timer);
-        words.forEach((word) => word.classList.add("is-visible"));
+        window.cancelAnimationFrame(animationFrame);
+        characters.forEach((character) => character.classList.add("is-visible"));
         typing = false;
-        status.classList.remove("is-typing");
-        statusLabel.textContent = "Sevgimle, sana.";
         controlLabel.textContent = "Tekrar oku";
       }
 
       function startMessage() {
-        window.clearTimeout(timer);
-        if (reducedMotion.matches || words.length === 0) {
+        window.cancelAnimationFrame(animationFrame);
+        if (reducedMotion.matches || characters.length === 0) {
           finishMessage();
           return;
         }
 
-        words.forEach((word) => word.classList.remove("is-visible"));
+        characters.forEach((character) => character.classList.remove("is-visible"));
         typing = true;
-        status.classList.add("is-typing");
-        statusLabel.textContent = "Sana yazıyorum…";
         controlLabel.textContent = "Mesajın tamamını göster";
         let index = 0;
+        const startedAt = performance.now();
 
-        function revealWord() {
-          const word = words[index];
-          word.classList.add("is-visible");
-          index += 1;
-          if (index === words.length) {
+        function revealCharacters(now) {
+          // Her karede geçen süreye yetişir; yazı kesintisiz ve sabit hızda akar.
+          const target = Math.min(characters.length, Math.floor((now - startedAt) / characterDelay));
+          while (index < target) {
+            characters[index].classList.add("is-visible");
+            index += 1;
+          }
+
+          if (index === characters.length) {
             finishMessage();
             return;
           }
-
-          const newParagraph = word.closest("p") !== words[index].closest("p");
-          const sentenceEnd = /[.!?…][”"’')\]]*$/.test(word.textContent);
-          const pause = newParagraph ? 900 : sentenceEnd ? 650 : wordDelay;
-          timer = window.setTimeout(revealWord, pause);
+          animationFrame = window.requestAnimationFrame(revealCharacters);
         }
 
-        timer = window.setTimeout(revealWord, 650);
+        animationFrame = window.requestAnimationFrame(revealCharacters);
       }
 
       control.hidden = false;
