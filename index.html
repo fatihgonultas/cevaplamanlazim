@@ -3,209 +3,334 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffd6e8">
-  <title>Minik bir oyun</title>
+  <meta name="theme-color" content="#091b25">
+  <meta name="description" content="Yeni bir yıl, yine sen. Sana küçük bir yılbaşı mektubu.">
+  <title>Yeni bir yıl, yine sen ♡</title>
   <style>
     :root {
-      --ink: #642648;
-      --muted: #8c5972;
-      --pink: #f43f8f;
-      --rose: #e11d62;
-      --lilac: #c9b8ff;
-      --glass: rgba(255, 255, 255, 0.42);
-      --stroke: rgba(255, 255, 255, 0.66);
-      --shadow: 0 28px 70px rgba(145, 54, 105, 0.28);
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-right: env(safe-area-inset-right, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --safe-left: env(safe-area-inset-left, 0px);
+      color-scheme: dark;
+      --night: #091b25;
+      --gold: #dfbf83;
+      --cream: #f5f0e4;
+      --ink: #293c3b;
+      --muted: #b5bdbb;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; }
 
     html {
-      width: 100%;
       min-height: 100%;
-      overflow-x: hidden;
-      background: #ffd6e8;
+      background: var(--night);
     }
 
     body {
-      width: 100%;
+      min-width: 280px;
       min-height: 100svh;
       margin: 0;
-      overflow-x: hidden;
-      overflow-y: auto;
-      font-family: Inter, ui-rounded, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--ink);
+      color: var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background:
-        radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.92) 0 7%, transparent 25%),
-        radial-gradient(circle at 88% 14%, rgba(255, 238, 252, 0.9) 0 9%, transparent 28%),
-        radial-gradient(circle at 50% 96%, rgba(255, 255, 255, 0.7) 0 10%, transparent 32%),
-        linear-gradient(135deg, #ffe0ef 0%, #ffd4e6 34%, #ead8ff 72%, #fff2fb 100%);
+        radial-gradient(ellipse at 50% 15%, rgba(51, 89, 85, 0.42), transparent 58%),
+        radial-gradient(ellipse at 100% 90%, rgba(19, 64, 58, 0.4), transparent 48%),
+        var(--night);
+      -webkit-font-smoothing: antialiased;
     }
 
-    button {
-      font: inherit;
-    }
+    button { font: inherit; }
 
-    .page {
-      position: relative;
-      display: grid;
-      min-height: 100svh;
-      place-items: center;
-      align-content: center;
-      gap: 24px;
-      padding:
-        max(18px, var(--safe-top))
-        max(16px, var(--safe-right))
-        max(18px, var(--safe-bottom))
-        max(16px, var(--safe-left));
-      isolation: isolate;
-    }
-
-    .page::before {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      content: "";
-      opacity: 0.58;
-      background-image:
-        linear-gradient(45deg, transparent 46%, rgba(255, 255, 255, 0.42) 47% 53%, transparent 54%),
-        linear-gradient(-45deg, transparent 46%, rgba(255, 255, 255, 0.28) 47% 53%, transparent 54%);
-      background-size: 26px 26px;
-      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 78%, transparent);
-      mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 78%, transparent);
-      z-index: -2;
-    }
-
-    /* CSS-only kalp, çiçek ve parıltı dekorları. */
-    .decor {
+    .winter-sky {
       position: fixed;
       inset: 0;
       overflow: hidden;
       pointer-events: none;
-      z-index: -1;
+      z-index: 0;
     }
 
-    .spark,
-    .heart,
-    .flower {
+    .winter-sky::before {
       position: absolute;
-      display: grid;
-      place-items: center;
-      color: rgba(211, 38, 113, 0.52);
-      text-shadow: 0 8px 24px rgba(178, 49, 115, 0.2);
-      animation: floatDecor 7s ease-in-out infinite;
-      user-select: none;
+      inset: 0;
+      content: "";
+      opacity: 0.22;
+      background-image:
+        radial-gradient(circle, #f5f0e4 0 0.7px, transparent 1px),
+        radial-gradient(circle, #dfbf83 0 0.8px, transparent 1.2px);
+      background-position: 12px 34px, 80px 120px;
+      background-size: 143px 163px, 227px 241px;
     }
 
-    .spark {
-      color: rgba(255, 255, 255, 0.86);
-      font-size: 1.25rem;
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      left: var(--x);
+      width: var(--size, 3px);
+      height: var(--size, 3px);
+      border-radius: 50%;
+      background: #fff9e9;
+      opacity: 0;
+      animation: snowfall var(--duration, 22s) var(--delay, 0s) linear infinite;
     }
 
-    .heart {
-      font-size: 1.4rem;
+    .ornament {
+      position: absolute;
+      top: 0;
+      width: 64px;
+      height: 166px;
+      color: var(--gold);
     }
 
-    .flower {
-      color: rgba(148, 93, 207, 0.5);
-      font-size: 1.2rem;
+    .ornament::before {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 1px;
+      height: 100px;
+      content: "";
+      background: linear-gradient(transparent, rgba(223, 191, 131, 0.64));
     }
 
-    .d1 { left: 8%; top: 13%; animation-delay: -1s; }
-    .d2 { right: 9%; top: 19%; animation-delay: -3s; }
-    .d3 { left: 14%; bottom: 18%; animation-delay: -5s; }
-    .d4 { right: 14%; bottom: 15%; animation-delay: -2s; }
-    .d5 { left: 48%; top: 8%; animation-delay: -4s; }
-    .d6 { right: 5%; top: 53%; animation-delay: -6s; }
-
-    .card {
-      width: min(100%, 390px);
-      padding: clamp(28px, 7vw, 38px) clamp(18px, 5.8vw, 30px);
-      border: 1px solid var(--stroke);
-      border-radius: 30px;
-      text-align: center;
+    .ornament::after {
+      position: absolute;
+      bottom: 0;
+      width: 64px;
+      height: 64px;
+      border: 1px solid rgba(223, 191, 131, 0.6);
+      border-radius: 50%;
+      content: "";
       background:
-        linear-gradient(155deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.28)),
-        var(--glass);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(24px) saturate(1.24);
-      -webkit-backdrop-filter: blur(24px) saturate(1.24);
-      transform: translateZ(0);
+        repeating-linear-gradient(90deg, transparent 0 10px, rgba(223, 191, 131, 0.13) 11px 12px),
+        radial-gradient(circle at 30% 25%, rgba(223, 191, 131, 0.25), rgba(223, 191, 131, 0.02) 72%);
+      box-shadow: inset 0 0 22px rgba(223, 191, 131, 0.08);
     }
 
-    .badge {
-      display: inline-flex;
+    .ornament-left { left: max(24px, calc(50% - 460px)); }
+    .ornament-right { right: max(24px, calc(50% - 460px)); height: 226px; }
+    .ornament-right::before { height: 160px; }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 1040px);
+      margin-inline: auto;
+      padding: max(28px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+    }
+
+    .masthead {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      width: 58px;
-      height: 58px;
-      margin-bottom: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      border-radius: 20px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.28));
-      box-shadow: 0 14px 32px rgba(210, 45, 122, 0.18);
-      font-size: 1.9rem;
-      animation: softBounce 3.4s ease-in-out infinite;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(223, 191, 131, 0.19);
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
     }
 
-    .message-card h2 {
-      margin: 0 0 12px;
-      font-size: clamp(1.55rem, 6vw, 2rem);
-      line-height: 1.2;
-      text-wrap: balance;
+    .masthead-brand { display: inline-flex; align-items: center; gap: 10px; }
+    .masthead-star { font-size: 20px; line-height: 1; }
+    .masthead-year { font-size: 13px; letter-spacing: 0.25em; }
+
+    .hero {
+      padding: 55px 0 36px;
+      text-align: center;
     }
+
+    .eyebrow {
+      margin: 0 0 20px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(48px, 7.5vw, 82px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+    }
+
+    h1 em { color: var(--gold); font-weight: 400; }
+
+    .hero-note {
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      letter-spacing: 0.015em;
+    }
+
+    .letter-wrap {
+      width: min(100%, 640px);
+      margin-inline: auto;
+      padding: 7px;
+      border: 1px solid rgba(223, 191, 131, 0.34);
+      border-radius: 5px;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.22);
+    }
+
+    .letter {
+      position: relative;
+      padding: 34px 44px 30px;
+      border-radius: 2px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 100% 0, rgba(224, 201, 156, 0.2), transparent 65%),
+        var(--cream);
+    }
+
+    .letter-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(70, 82, 69, 0.17);
+    }
+
+    .letter-heading p {
+      margin: 0;
+      color: #63726a;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .letter-heading h2 {
+      margin: 8px 0 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: -0.025em;
+    }
+
+    .year-seal {
+      display: grid;
+      flex: 0 0 60px;
+      width: 60px;
+      height: 60px;
+      padding-block: 8px;
+      place-items: center;
+      border: 1px solid #b9a375;
+      border-radius: 50%;
+      outline: 1px solid rgba(185, 163, 117, 0.38);
+      outline-offset: 3px;
+      color: #75613c;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+    }
+
+    .year-seal span:first-child { font-size: 14px; line-height: 1; }
 
     .message-status {
-      margin: 0 0 22px;
-      color: var(--muted);
-      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 18px;
+      margin: 22px 0 20px;
+      color: #63726a;
+      font-size: 11px;
+      letter-spacing: 0.025em;
     }
 
+    .status-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #8c7752;
+    }
+
+    .is-typing .status-dot { animation: breathe 1.5s ease-in-out infinite; }
+
     .message-text {
-      text-align: left;
-      font-size: 1.06rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(18px, 2.8vw, 20px);
       line-height: 1.85;
       overflow-wrap: anywhere;
     }
 
-    .message-text p {
-      margin: 0 0 16px;
+    .message-text p { margin: 0 0 19px; }
+    .message-text p:last-child { margin-bottom: 0; }
+
+    /* Kelimeler yerlerini korur; yazı açılırken mektubun boyu değişmez. */
+    .message-word { opacity: 0; transition: opacity 240ms ease; }
+    .message-word.is-visible { opacity: 1; }
+
+    .letter-closing {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-top: 30px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(70, 82, 69, 0.17);
     }
 
-    .message-text p:last-child {
-      margin-bottom: 0;
+    .signature {
+      margin: 0;
+      color: #63726a;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      font-style: italic;
     }
 
-    /* Kelimeler yerlerini korur; yazı açılırken kart zıplamaz. */
-    .message-word {
-      opacity: 0;
-      transition: opacity 220ms ease;
-    }
-
-    .message-word.is-visible {
-      opacity: 1;
-    }
+    .signature-heart { color: #9a7750; font-size: 25px; }
 
     .message-control {
-      min-height: 44px;
-      margin-top: 22px;
-      padding: 10px 18px;
-      border: 1px solid var(--stroke);
-      border-radius: 999px;
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 46px;
+      margin: 22px auto 0;
+      padding: 10px 15px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: var(--gold);
+      background: transparent;
       cursor: pointer;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      transition: background 180ms ease, border-color 180ms ease;
+      touch-action: manipulation;
+    }
+
+    [hidden] { display: none !important; }
+
+    .message-control:hover {
+      border-color: rgba(223, 191, 131, 0.3);
+      background: rgba(223, 191, 131, 0.06);
     }
 
     .message-control:focus-visible {
-      outline: 3px solid var(--rose);
+      outline: 2px solid var(--gold);
       outline-offset: 4px;
+    }
+
+    .message-control-icon { width: 16px; height: 16px; }
+
+    .page-footer {
+      margin: 38px 0 0;
+      color: var(--muted);
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13px;
+      font-style: italic;
+      line-height: 1.8;
+    }
+
+    .footer-star {
+      display: block;
+      margin-top: 12px;
+      color: var(--gold);
+      font-size: 18px;
+      font-style: normal;
     }
 
     .sr-only {
@@ -220,434 +345,127 @@
       border: 0;
     }
 
-    .pixel-art {
-      display: block;
-      width: min(78vw, 300px);
-      max-width: 300px;
-      height: auto;
-      margin: 0 auto 20px;
-      border: 3px solid rgba(255, 255, 255, 0.72);
-      border-radius: 24px;
-      box-shadow: 0 18px 45px rgba(190, 70, 120, 0.22);
-      object-fit: cover;
+    @keyframes snowfall {
+      0% { opacity: 0; transform: translate3d(0, -12px, 0); }
+      10% { opacity: 0.5; }
+      90% { opacity: 0.5; }
+      100% { opacity: 0; transform: translate3d(35px, 105svh, 0); }
     }
 
-    h1 {
-      margin: 0 0 12px;
-      color: #6f244c;
-      font-size: clamp(1.55rem, 6vw, 2.02rem);
-      font-weight: 850;
-      line-height: 1.12;
-      letter-spacing: 0;
-      text-wrap: balance;
+    @keyframes breathe {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
     }
 
-    .question {
-      width: min(100%, 310px);
-      margin: 0 auto;
-      color: #7a2d53;
-      font-size: clamp(1.05rem, 4.3vw, 1.22rem);
-      font-weight: 750;
-      line-height: 1.35;
-      text-wrap: balance;
-    }
-
-    .hint {
-      min-height: 48px;
-      margin: 18px auto 22px;
-      color: var(--muted);
-      font-size: clamp(0.95rem, 3.8vw, 1.03rem);
-      font-weight: 650;
-      line-height: 1.35;
-      transition: opacity 220ms ease, transform 220ms ease;
-      text-wrap: balance;
-    }
-
-    .hint.is-changing {
-      opacity: 0;
-      transform: translateY(5px);
-    }
-
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      align-items: center;
-      justify-items: center;
-      width: 100%;
-    }
-
-    .yes-button,
-    .no-button {
-      min-height: 54px;
-      border: 0;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition:
-        transform 450ms cubic-bezier(0.2, 0.9, 0.25, 1.25),
-        left 450ms ease,
-        top 450ms ease,
-        width 450ms ease,
-        height 450ms ease,
-        padding 450ms ease,
-        border-radius 450ms ease,
-        font-size 450ms ease,
-        opacity 260ms ease,
-        box-shadow 360ms ease;
-      will-change: transform;
-    }
-
-    .yes-button {
-      width: min(100%, 220px);
-      padding: 16px 24px;
-      border-radius: 999px;
-      color: #fff;
-      background:
-        radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.45), transparent 30%),
-        linear-gradient(135deg, #ff5aa5 0%, #f43f8f 38%, #e11d62 100%);
-      box-shadow: 0 18px 36px rgba(223, 38, 111, 0.32);
-      font-size: 1.06rem;
-      font-weight: 850;
-      letter-spacing: 0;
-      transform: scale(var(--yes-scale, 1));
-      transform-origin: center center;
-    }
-
-    .yes-button:not(.fullscreen-ready):not(.fullscreen):active {
-      transform: scale(calc(var(--yes-scale, 1) * 0.98));
-    }
-
-    .no-button {
-      width: min(74%, 180px);
-      padding: 12px 18px;
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      border-radius: 999px;
-      color: #8a5570;
-      background: rgba(255, 255, 255, 0.58);
-      box-shadow: 0 12px 24px rgba(124, 47, 87, 0.1);
-      font-size: var(--no-font, 0.98rem);
-      font-weight: 750;
-      opacity: var(--no-opacity, 1);
-      transform: scale(var(--no-scale, 1));
-    }
-
-    .no-button:active {
-      transform: scale(calc(var(--no-scale, 1) * 0.96));
-    }
-
-    .yes-button.fullscreen-ready {
-      position: fixed;
-      left: 50%;
-      top: 50%;
-      z-index: 999;
-      display: grid;
-      width: 220px;
-      height: 70px;
-      min-height: 70px;
-      padding: 0 24px;
-      place-items: center;
-      transform: translate(-50%, -50%) scale(var(--yes-scale, 4.2));
-      transform-origin: center center;
-    }
-
-    .yes-button.fullscreen {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      width: 100vw;
-      height: 100vh;
-      min-height: 100vh;
-      padding: max(24px, var(--safe-top)) max(18px, var(--safe-right)) max(24px, var(--safe-bottom)) max(18px, var(--safe-left));
-      display: grid;
-      place-items: center;
-      border-radius: 0;
-      font-size: clamp(2rem, 12vw, 5.5rem);
-      line-height: 1.05;
-      transform: none;
-    }
-
-    .final {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      display: none;
-      min-height: 100svh;
-      place-items: center;
-      padding:
-        max(18px, var(--safe-top))
-        max(16px, var(--safe-right))
-        max(18px, var(--safe-bottom))
-        max(16px, var(--safe-left));
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 50% 22%, rgba(255, 255, 255, 0.86) 0 9%, transparent 30%),
-        linear-gradient(135deg, #ffd9eb 0%, #f9cceb 43%, #dfd1ff 100%);
-    }
-
-    .final.is-visible {
-      display: grid;
-    }
-
-    .final-card {
-      position: relative;
-      z-index: 2;
-      width: min(100%, 380px);
-      padding: clamp(30px, 8vw, 44px) clamp(20px, 6vw, 32px);
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      border-radius: 30px;
-      text-align: center;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.34));
-      box-shadow: 0 28px 70px rgba(145, 54, 105, 0.28);
-      backdrop-filter: blur(24px) saturate(1.2);
-      -webkit-backdrop-filter: blur(24px) saturate(1.2);
-      animation: finalPop 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    .final-icon {
-      display: inline-grid;
-      width: 74px;
-      height: 74px;
-      margin-bottom: 18px;
-      place-items: center;
-      border-radius: 26px;
-      color: #fff;
-      background: linear-gradient(135deg, #ff5aa5, #e11d62);
-      box-shadow: 0 18px 36px rgba(223, 38, 111, 0.28);
-      font-size: 2.4rem;
-      animation: heartBeat 1.3s ease-in-out infinite;
-    }
-
-    .final h2 {
-      margin: 0 0 12px;
-      color: #6f244c;
-      font-size: clamp(1.8rem, 7vw, 2.35rem);
-      line-height: 1.1;
-      letter-spacing: 0;
-    }
-
-    .final-message {
-      margin: 0;
-      color: #7b2d54;
-      font-size: clamp(1.08rem, 4.4vw, 1.25rem);
-      font-weight: 800;
-      line-height: 1.35;
-    }
-
-    .final-sub {
-      margin: 12px 0 0;
-      color: var(--muted);
-      font-size: clamp(0.98rem, 3.8vw, 1.08rem);
-      font-weight: 700;
-      line-height: 1.35;
-    }
-
-    .confetti {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .confetti span {
-      position: absolute;
-      left: var(--x);
-      top: -18px;
-      font-size: var(--size);
-      animation: confettiFall var(--duration) linear var(--delay) infinite;
-      transform: rotate(var(--rotate));
-      opacity: 0.92;
-    }
-
-    @keyframes floatDecor {
-      0%,
-      100% {
-        transform: translate3d(0, 0, 0) rotate(0deg);
-      }
-
-      50% {
-        transform: translate3d(0, -12px, 0) rotate(5deg);
-      }
-    }
-
-    @keyframes softBounce {
-      0%,
-      100% {
-        transform: translateY(0) rotate(-2deg);
-      }
-
-      50% {
-        transform: translateY(-7px) rotate(3deg);
-      }
-    }
-
-    @keyframes takeover {
-      0% {
-        transform: scale(0.82);
-        border-radius: 999px;
-      }
-
-      70% {
-        transform: scale(1.02);
-      }
-
-      100% {
-        transform: scale(1);
-        border-radius: 0;
-      }
-    }
-
-    @keyframes finalPop {
-      0% {
-        opacity: 0;
-        transform: translateY(18px) scale(0.95);
-      }
-
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes heartBeat {
-      0%,
-      100% {
-        transform: scale(1);
-      }
-
-      45% {
-        transform: scale(1.08);
-      }
-    }
-
-    @keyframes confettiFall {
-      0% {
-        transform: translate3d(0, -20px, 0) rotate(0deg);
-        opacity: 0;
-      }
-
-      12% {
-        opacity: 1;
-      }
-
-      100% {
-        transform: translate3d(var(--drift), 110vh, 0) rotate(360deg);
-        opacity: 0;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .card {
-        padding: 26px 16px;
-        border-radius: 28px;
-      }
-
-      .badge {
-        width: 54px;
-        height: 54px;
-        margin-bottom: 16px;
-      }
-
-      .pixel-art {
-        width: min(82vw, 260px);
-        margin-bottom: 16px;
-        border-radius: 20px;
-      }
-
-      .hint {
-        margin-bottom: 20px;
-      }
-    }
-
-    @media (min-width: 700px) {
-      .card {
-        width: min(420px, 100%);
-      }
-
-      .page {
-        padding-block: 34px;
-      }
-
-      .actions {
-        gap: 14px;
-      }
+    @media (max-width: 600px) {
+      .page { padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); }
+      .masthead { font-size: 9px; letter-spacing: 0.14em; }
+      .hero { padding-top: 48px; padding-bottom: 30px; }
+      .eyebrow { font-size: 9px; letter-spacing: 0.18em; }
+      .hero-note { margin-top: 18px; font-size: 12px; }
+      .letter { padding: 28px 23px 25px; }
+      .letter-heading { gap: 14px; padding-bottom: 22px; }
+      .letter-heading h2 { font-size: 25px; }
+      .year-seal { flex-basis: 49px; width: 49px; height: 49px; font-size: 14px; }
+      .message-status { margin-block: 20px 17px; }
+      .ornament { width: 38px; height: 142px; opacity: 0.58; }
+      .ornament::before { height: 103px; }
+      .ornament::after { width: 38px; height: 38px; }
+      .ornament-left { left: -16px; }
+      .ornament-right { right: -16px; height: 197px; }
+      .ornament-right::before { height: 158px; }
+      .page-footer { margin-top: 30px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
         scroll-behavior: auto !important;
-        animation-duration: 1ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 1ms !important;
       }
     }
   </style>
 </head>
 <body>
-  <main class="page" id="game">
-    <div class="decor" aria-hidden="true">
-      <span class="heart d1">♥</span>
-      <span class="spark d2">✦</span>
-      <span class="flower d3">✿</span>
-      <span class="heart d4">♡</span>
-      <span class="spark d5">✧</span>
-      <span class="flower d6">✽</span>
+  <div class="winter-sky" aria-hidden="true">
+    <div class="ornament ornament-left"></div>
+    <div class="ornament ornament-right"></div>
+    <span class="snowflake" style="--x: 8%; --duration: 23s; --delay: -5s;"></span>
+    <span class="snowflake" style="--x: 17%; --duration: 30s; --delay: -18s; --size: 2px;"></span>
+    <span class="snowflake" style="--x: 27%; --duration: 26s; --delay: -11s;"></span>
+    <span class="snowflake" style="--x: 36%; --duration: 34s; --delay: -26s; --size: 2px;"></span>
+    <span class="snowflake" style="--x: 45%; --duration: 25s; --delay: -8s;"></span>
+    <span class="snowflake" style="--x: 54%; --duration: 31s; --delay: -22s; --size: 2px;"></span>
+    <span class="snowflake" style="--x: 63%; --duration: 28s; --delay: -14s;"></span>
+    <span class="snowflake" style="--x: 72%; --duration: 35s; --delay: -30s; --size: 2px;"></span>
+    <span class="snowflake" style="--x: 81%; --duration: 24s; --delay: -4s;"></span>
+    <span class="snowflake" style="--x: 90%; --duration: 32s; --delay: -19s; --size: 2px;"></span>
+  </div>
+
+  <main class="page">
+    <header class="masthead">
+      <span class="masthead-brand"><span class="masthead-star" aria-hidden="true">✦</span> Bir yıl daha, birlikte</span>
+      <span class="masthead-year">2027</span>
+    </header>
+
+    <div class="hero">
+      <p class="eyebrow">Yılın en güzel dileği, sensin</p>
+      <h1>Yeni bir yıl.<br><em>Yine sen.</em></h1>
+      <p class="hero-note">Takvim değişiyor. Kalbimdeki yerin hiç değişmiyor.</p>
     </div>
 
-    <section class="card message-card" aria-labelledby="messageTitle">
-      <div class="badge" aria-hidden="true">💌</div>
-      <h2 id="messageTitle">Yeni yılda da seninle 💖</h2>
-      <p class="message-status" id="messageStatus" aria-hidden="true">Sana küçük bir notum var…</p>
+    <section class="letter-wrap" aria-labelledby="messageTitle">
+      <div class="letter">
+        <div class="letter-heading">
+          <div>
+            <p>Yılbaşı mektubu · Sadece sana</p>
+            <h2 id="messageTitle">Sevgilim,</h2>
+          </div>
+          <div class="year-seal" aria-hidden="true"><span>✧</span><span>2027</span></div>
+        </div>
 
-      <!-- YILBAŞI MESAJIN: Aşağıdaki paragrafları kendi mesajınla değiştir.
-           Yeni paragraf eklemek için <p>Mesajın buraya</p> yazabilirsin.
-           JavaScript kodunu değiştirmen gerekmez. -->
-      <div class="message-text" id="newYearMessage">
-        <p>Canım sevgilim, bu sana yazacağım yılbaşı mesajının küçük bir denemesi.</p>
-        <p>Yeni yılda seninle daha çok gülmek, daha çok anı biriktirmek ve nice güzel günleri birlikte karşılamak istiyorum.</p>
-        <p>İyi ki varsın, iyi ki hayatımdasın. Mutlu yıllar sevgilim. Seni çok seviyorum. 🤍</p>
+        <p class="message-status" id="messageStatus" aria-hidden="true">
+          <span class="status-dot"></span><span id="messageStatusLabel">Sana küçük bir notum var…</span>
+        </p>
+
+        <!-- YILBAŞI MESAJIN: Aşağıdaki paragrafları kendi mesajınla değiştir.
+             Her yeni paragraf için <p>Mesajın buraya</p> ekleyebilirsin.
+             Kelime kelime yazılma efekti yeni mesajında da otomatik çalışır. -->
+        <div class="message-text" id="newYearMessage">
+          <p>Bu, sana yazacağım yılbaşı mesajının küçük bir denemesi.</p>
+          <p>Yeni yılda seninle daha çok gülmek, daha çok anı biriktirmek ve nice güzel günleri birlikte karşılamak istiyorum.</p>
+          <p>İyi ki varsın, iyi ki hayatımdasın. Mutlu yıllar sevgilim. Seni çok seviyorum. 🤍</p>
+        </div>
+        <!-- YILBAŞI MESAJININ SONU -->
+
+        <div class="letter-closing">
+          <p class="signature">Kalbimin en güzel yerinden, sana.</p>
+          <span class="signature-heart" aria-hidden="true">♡</span>
+        </div>
       </div>
-      <!-- YILBAŞI MESAJININ SONU -->
-
-      <button class="message-control" id="messageControl" type="button" hidden>Mesajın tamamını göster</button>
     </section>
 
-    <section class="card" aria-live="polite">
-      <div class="badge" aria-hidden="true">🌸</div>
-      <img src="./betul-pixel1.png" alt="Betül pixel art" class="pixel-art" />
-      <h1>GÜLÜME SORU</h1>
-      <p class="question">Yarın akşam yemek bebek?</p>
-      <p class="hint" id="hint"></p>
+    <button class="message-control" id="messageControl" type="button" hidden>
+      <span id="messageControlLabel">Mesajın tamamını göster</span>
+      <svg class="message-control-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5h8v8M13 5l-8 8"/></svg>
+    </button>
 
-      <div class="actions">
-        <button class="yes-button" id="yesButton" type="button">Evet 💖</button>
-        <button class="no-button" id="noButton" type="button">Hayır 😅</button>
-      </div>
-    </section>
+    <p class="page-footer">Birlikte, nice güzel yıllara.<span class="footer-star" aria-hidden="true">✦</span></p>
   </main>
 
-  <section class="final" id="finalScreen" aria-live="polite" aria-hidden="true">
-    <div class="confetti" id="confetti" aria-hidden="true"></div>
-    <div class="final-card">
-      <div class="final-icon" aria-hidden="true">💖</div>
-      <h2>Evet seçildi 💖</h2>
-      <p class="final-message">Evet dedin ama olabilir önce bir kendi programıma bakmam lazım</p>
-      <p class="final-sub">🌸</p>
-    </div>
-  </section>
-
   <script>
-    // Yalnızca bu sayıyı değiştirerek kelimelerin hızını ayarlayabilirsin.
-    const wordDelay = 240; // Milisaniye: daha büyük sayı = daha yavaş yazı.
+    // HIZ AYARI: Bu sayıyı artırırsan yazı yavaşlar, azaltırsan hızlanır.
+    const wordDelay = 240; // Milisaniye.
 
     function prepareNewYearMessage() {
       const message = document.getElementById("newYearMessage");
       const status = document.getElementById("messageStatus");
+      const statusLabel = document.getElementById("messageStatusLabel");
       const control = document.getElementById("messageControl");
+      const controlLabel = document.getElementById("messageControlLabel");
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-      // Ekran okuyucular mesajı tek seferde, eksiksiz okuyabilsin.
+      // Ekran okuyucular mesajı tek seferde ve eksiksiz okuyabilsin.
       const accessibleMessage = message.cloneNode(true);
       accessibleMessage.removeAttribute("id");
       accessibleMessage.className = "sr-only";
@@ -682,8 +500,9 @@
         window.clearTimeout(timer);
         words.forEach((word) => word.classList.add("is-visible"));
         typing = false;
-        status.textContent = "Sevgimle, sana 🤍";
-        control.textContent = "Tekrar oku ↻";
+        status.classList.remove("is-typing");
+        statusLabel.textContent = "Sevgimle, sana.";
+        controlLabel.textContent = "Tekrar oku";
       }
 
       function startMessage() {
@@ -695,8 +514,9 @@
 
         words.forEach((word) => word.classList.remove("is-visible"));
         typing = true;
-        status.textContent = "Sana yazıyorum…";
-        control.textContent = "Mesajın tamamını göster";
+        status.classList.add("is-typing");
+        statusLabel.textContent = "Sana yazıyorum…";
+        controlLabel.textContent = "Mesajın tamamını göster";
         let index = 0;
 
         function revealWord() {
@@ -726,126 +546,6 @@
     }
 
     prepareNewYearMessage();
-
-    const hintMessages = [
-    ];
-
-    const yesButton = document.getElementById("yesButton");
-    const noButton = document.getElementById("noButton");
-    const hint = document.getElementById("hint");
-    const finalScreen = document.getElementById("finalScreen");
-    const confetti = document.getElementById("confetti");
-
-    // Hayır butonuna her basıldığında bu değer artar.
-    let noCount = 0;
-    let finalOpened = false;
-
-    function clamp(value, min, max) {
-      return Math.min(Math.max(value, min), max);
-    }
-
-    function updateHint() {
-      if (hintMessages.length === 0) {
-        return;
-      }
-
-      const messageIndex = clamp(noCount, 0, hintMessages.length - 1);
-
-      hint.classList.add("is-changing");
-
-      window.setTimeout(() => {
-        hint.textContent = hintMessages[messageIndex];
-        hint.classList.remove("is-changing");
-      }, 150);
-    }
-
-    function updateButtonSizes() {
-      // noCount arttıkça Evet büyür, Hayır daha utangaç hale gelir.
-      const yesScales = [1, 1.15, 1.35, 1.65, 2.1, 2.8, 4.2];
-      const yesScale = yesScales[clamp(noCount, 0, yesScales.length - 1)];
-
-      const noScale = clamp(1 - noCount * 0.1, 0.36, 1);
-      const noOpacity = clamp(1 - noCount * 0.12, 0.24, 1);
-      const noFont = clamp(0.98 - noCount * 0.055, 0.68, 0.98);
-
-      yesButton.style.setProperty("--yes-scale", yesScale);
-
-      noButton.style.setProperty("--no-scale", noScale);
-      noButton.style.setProperty("--no-opacity", noOpacity);
-      noButton.style.setProperty("--no-font", `${noFont}rem`);
-    }
-
-    function activateDestinyButton() {
-      // 6. Hayır sonrası Evet butonu tüm ekranı devralır.
-      if (yesButton.classList.contains("fullscreen-ready")) {
-        return;
-      }
-
-      yesButton.classList.add("fullscreen-ready");
-      noButton.disabled = true;
-      noButton.setAttribute("aria-hidden", "true");
-
-      window.setTimeout(() => {
-        yesButton.classList.add("fullscreen");
-      }, 450);
-    }
-
-    function createConfetti() {
-      // Final ekranındaki küçük kalp/confetti parçaları.
-      const icons = ["💖", "💕", "🌸", "✦", "♡"];
-
-      confetti.innerHTML = "";
-
-      for (let index = 0; index < 30; index += 1) {
-        const piece = document.createElement("span");
-        const icon = icons[index % icons.length];
-        const x = Math.round(Math.random() * 100);
-        const drift = Math.round((Math.random() - 0.5) * 90);
-        const size = (0.9 + Math.random() * 0.9).toFixed(2);
-        const duration = (3.2 + Math.random() * 2.2).toFixed(2);
-        const delay = (Math.random() * 1.2).toFixed(2);
-        const rotate = Math.round(Math.random() * 80 - 40);
-
-        piece.textContent = icon;
-        piece.style.setProperty("--x", `${x}%`);
-        piece.style.setProperty("--drift", `${drift}px`);
-        piece.style.setProperty("--size", `${size}rem`);
-        piece.style.setProperty("--duration", `${duration}s`);
-        piece.style.setProperty("--delay", `${delay}s`);
-        piece.style.setProperty("--rotate", `${rotate}deg`);
-
-        confetti.appendChild(piece);
-      }
-    }
-
-    function openFinalScreen() {
-      if (finalOpened) {
-        return;
-      }
-
-      finalOpened = true;
-      createConfetti();
-      finalScreen.classList.add("is-visible");
-      finalScreen.setAttribute("aria-hidden", "false");
-      yesButton.disabled = true;
-      noButton.disabled = true;
-    }
-
-    noButton.addEventListener("click", () => {
-      if (finalOpened) {
-        return;
-      }
-
-      noCount += 1;
-      updateHint();
-      updateButtonSizes();
-
-      if (noCount >= 6) {
-        activateDestinyButton();
-      }
-    });
-
-    yesButton.addEventListener("click", openFinalScreen);
   </script>
 </body>
 </html>
